@@ -44,9 +44,9 @@
             this.appHeadingLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 18F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.appHeadingLabel.Location = new System.Drawing.Point(85, 9);
             this.appHeadingLabel.Name = "appHeadingLabel";
-            this.appHeadingLabel.Size = new System.Drawing.Size(650, 36);
+            this.appHeadingLabel.Size = new System.Drawing.Size(703, 36);
             this.appHeadingLabel.TabIndex = 0;
-            this.appHeadingLabel.Text = "Welcome to Personal Data Saver Application";
+            this.appHeadingLabel.Text = "Welcome to the Personal Data Saver Application";
             // 
             // firstNameLabel
             // 
@@ -80,30 +80,30 @@
             this.firstNameTextBox.Location = new System.Drawing.Point(350, 77);
             this.firstNameTextBox.Name = "firstNameTextBox";
             this.firstNameTextBox.Size = new System.Drawing.Size(266, 38);
-            this.firstNameTextBox.TabIndex = 4;
+            this.firstNameTextBox.TabIndex = 0;
             // 
             // lastNameTextBox
             // 
             this.lastNameTextBox.Location = new System.Drawing.Point(350, 142);
             this.lastNameTextBox.Name = "lastNameTextBox";
             this.lastNameTextBox.Size = new System.Drawing.Size(266, 38);
-            this.lastNameTextBox.TabIndex = 5;
+            this.lastNameTextBox.TabIndex = 1;
             // 
             // dobCalender
             // 
             this.dobCalender.Location = new System.Drawing.Point(350, 214);
-            this.dobCalender.MaxDate = new System.DateTime(2026, 10, 7, 0, 0, 0, 0);
+            this.dobCalender.MaxDate = new System.DateTime(2026, 12, 1, 0, 0, 0, 0);
             this.dobCalender.Name = "dobCalender";
             this.dobCalender.ShowToday = false;
             this.dobCalender.ShowTodayCircle = false;
-            this.dobCalender.TabIndex = 6;
+            this.dobCalender.TabIndex = 3;
             // 
             // savePersonalDataButton
             // 
             this.savePersonalDataButton.Location = new System.Drawing.Point(52, 475);
             this.savePersonalDataButton.Name = "savePersonalDataButton";
             this.savePersonalDataButton.Size = new System.Drawing.Size(135, 41);
-            this.savePersonalDataButton.TabIndex = 7;
+            this.savePersonalDataButton.TabIndex = 4;
             this.savePersonalDataButton.Text = "Save Data";
             this.savePersonalDataButton.UseVisualStyleBackColor = true;
             // 
@@ -111,7 +111,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(16F, 31F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(825, 555);
+            this.ClientSize = new System.Drawing.Size(838, 555);
             this.Controls.Add(this.savePersonalDataButton);
             this.Controls.Add(this.dobCalender);
             this.Controls.Add(this.lastNameTextBox);
@@ -121,7 +121,7 @@
             this.Controls.Add(this.firstNameLabel);
             this.Controls.Add(this.appHeadingLabel);
             this.Font = new System.Drawing.Font("Microsoft Sans Serif", 16.2F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.Margin = new System.Windows.Forms.Padding(6, 6, 6, 6);
+            this.Margin = new System.Windows.Forms.Padding(6);
             this.Name = "PersonalDataForm";
             this.Text = "Form1";
             this.ResumeLayout(false);

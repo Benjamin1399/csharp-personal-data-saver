@@ -15,6 +15,8 @@ namespace PersonalDataSaver
         public PersonalDataForm()
         {
             InitializeComponent();
+
+            dobCalender.MaxDate = DateTime.Now;
         }
     }
 }

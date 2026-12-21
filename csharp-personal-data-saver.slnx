@@ -1,4 +1,4 @@
 <Solution>
-  <Project Path="PersonalDataSaver/PersonalDataSaver.csproj" />
-  <Project Path="UserLibrary/UserLibrary.csproj" />
+  <Project Path="PersonalDataSaver/PersonalDataSaver.csproj" Id="fa65a465-f779-48f7-bfb2-194f66920268" />
+  <Project Path="UserLibrary/UserLibrary.csproj" Id="8cd6c8bb-8c32-4b49-84db-1fe1b1cfe9df" />
 </Solution>
