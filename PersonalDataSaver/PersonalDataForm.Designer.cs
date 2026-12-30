@@ -41,6 +41,8 @@
             this.AddAddress = new System.Windows.Forms.Button();
             this.addressesSavedLabel = new System.Windows.Forms.Label();
             this.addressDetailsLabel = new System.Windows.Forms.Label();
+            this.usersSavedLabel = new System.Windows.Forms.Label();
+            this.usersSavedListBox = new System.Windows.Forms.ListBox();
             this.SuspendLayout();
             // 
             // appHeadingLabel
@@ -117,7 +119,7 @@
             // 
             this.addressTitleListBox.FormattingEnabled = true;
             this.addressTitleListBox.ItemHeight = 31;
-            this.addressTitleListBox.Location = new System.Drawing.Point(661, 107);
+            this.addressTitleListBox.Location = new System.Drawing.Point(882, 89);
             this.addressTitleListBox.Name = "addressTitleListBox";
             this.addressTitleListBox.Size = new System.Drawing.Size(195, 345);
             this.addressTitleListBox.TabIndex = 5;
@@ -127,14 +129,14 @@
             // 
             this.addressDetailsListBox.FormattingEnabled = true;
             this.addressDetailsListBox.ItemHeight = 31;
-            this.addressDetailsListBox.Location = new System.Drawing.Point(881, 107);
+            this.addressDetailsListBox.Location = new System.Drawing.Point(1102, 89);
             this.addressDetailsListBox.Name = "addressDetailsListBox";
             this.addressDetailsListBox.Size = new System.Drawing.Size(387, 345);
             this.addressDetailsListBox.TabIndex = 6;
             // 
             // AddAddress
             // 
-            this.AddAddress.Location = new System.Drawing.Point(661, 483);
+            this.AddAddress.Location = new System.Drawing.Point(774, 483);
             this.AddAddress.Name = "AddAddress";
             this.AddAddress.Size = new System.Drawing.Size(607, 41);
             this.AddAddress.TabIndex = 7;
@@ -146,7 +148,7 @@
             // 
             this.addressesSavedLabel.AutoSize = true;
             this.addressesSavedLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.addressesSavedLabel.Location = new System.Drawing.Point(656, 75);
+            this.addressesSavedLabel.Location = new System.Drawing.Point(877, 57);
             this.addressesSavedLabel.Name = "addressesSavedLabel";
             this.addressesSavedLabel.Size = new System.Drawing.Size(176, 29);
             this.addressesSavedLabel.TabIndex = 8;
@@ -156,17 +158,38 @@
             // 
             this.addressDetailsLabel.AutoSize = true;
             this.addressDetailsLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.addressDetailsLabel.Location = new System.Drawing.Point(876, 75);
+            this.addressDetailsLabel.Location = new System.Drawing.Point(1097, 57);
             this.addressDetailsLabel.Name = "addressDetailsLabel";
             this.addressDetailsLabel.Size = new System.Drawing.Size(284, 29);
             this.addressDetailsLabel.TabIndex = 9;
             this.addressDetailsLabel.Text = "Selected Address Details";
             // 
+            // usersSavedLabel
+            // 
+            this.usersSavedLabel.AutoSize = true;
+            this.usersSavedLabel.Font = new System.Drawing.Font("Microsoft Sans Serif", 13.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.usersSavedLabel.Location = new System.Drawing.Point(656, 57);
+            this.usersSavedLabel.Name = "usersSavedLabel";
+            this.usersSavedLabel.Size = new System.Drawing.Size(150, 29);
+            this.usersSavedLabel.TabIndex = 11;
+            this.usersSavedLabel.Text = "Users Saved";
+            // 
+            // usersSavedListBox
+            // 
+            this.usersSavedListBox.FormattingEnabled = true;
+            this.usersSavedListBox.ItemHeight = 31;
+            this.usersSavedListBox.Location = new System.Drawing.Point(661, 89);
+            this.usersSavedListBox.Name = "usersSavedListBox";
+            this.usersSavedListBox.Size = new System.Drawing.Size(195, 345);
+            this.usersSavedListBox.TabIndex = 10;
+            // 
             // PersonalDataForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(16F, 31F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1320, 555);
+            this.ClientSize = new System.Drawing.Size(1521, 555);
+            this.Controls.Add(this.usersSavedLabel);
+            this.Controls.Add(this.usersSavedListBox);
             this.Controls.Add(this.addressDetailsLabel);
             this.Controls.Add(this.addressesSavedLabel);
             this.Controls.Add(this.AddAddress);
@@ -204,6 +227,8 @@
         private System.Windows.Forms.Button AddAddress;
         private System.Windows.Forms.Label addressesSavedLabel;
         private System.Windows.Forms.Label addressDetailsLabel;
+        private System.Windows.Forms.Label usersSavedLabel;
+        private System.Windows.Forms.ListBox usersSavedListBox;
     }
 }
 
