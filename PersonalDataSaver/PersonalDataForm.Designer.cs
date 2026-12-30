@@ -121,6 +121,7 @@
             this.addressTitleListBox.Name = "addressTitleListBox";
             this.addressTitleListBox.Size = new System.Drawing.Size(195, 345);
             this.addressTitleListBox.TabIndex = 5;
+            this.addressTitleListBox.SelectedIndexChanged += new System.EventHandler(this.addressTitleListBox_SelectedIndexChanged);
             // 
             // addressDetailsListBox
             // 

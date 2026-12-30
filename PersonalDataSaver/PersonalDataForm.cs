@@ -13,6 +13,7 @@ namespace PersonalDataSaver
 {
     public partial class PersonalDataForm : Form
     {
+        public List<AddressModel> locallySavedAddresses = new List<AddressModel>();
         public PersonalDataForm()
         {
             InitializeComponent();
@@ -43,7 +44,29 @@ namespace PersonalDataSaver
         private void AddAddress_Click(object sender, EventArgs e)
         {
             AddressForm addressForm = new AddressForm();
+
+            addressForm.OnAddressSaved += AddressForm_OnAddressSaved;
+
             addressForm.Show();
+        }
+
+        private void AddressForm_OnAddressSaved(object sender, AddressModel e)
+        {
+            locallySavedAddresses.Add(e);
+            addressTitleListBox.Items.Add(e.AddressID);
+        }
+
+        private void addressTitleListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            addressDetailsListBox.Items.Clear();
+
+            int addressIndex = addressTitleListBox.SelectedIndex;
+
+            addressDetailsListBox.Items.Add($"Street: {locallySavedAddresses[addressIndex].StreetAddress}");
+            addressDetailsListBox.Items.Add($"Suburb: {locallySavedAddresses[addressIndex].Suburb}");
+            addressDetailsListBox.Items.Add($"City: {locallySavedAddresses[addressIndex].City}");
+            addressDetailsListBox.Items.Add($"Province: {locallySavedAddresses[addressIndex].Province}");
+            addressDetailsListBox.Items.Add($"Postal Code: {locallySavedAddresses[addressIndex].PostalCode}");
         }
     }
 }

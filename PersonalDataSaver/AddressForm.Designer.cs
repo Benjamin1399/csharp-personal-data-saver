@@ -34,14 +34,14 @@
             this.cityLabel = new System.Windows.Forms.Label();
             this.provinceLabel = new System.Windows.Forms.Label();
             this.postalCodeLabel = new System.Windows.Forms.Label();
-            this.firstNameTextBox = new System.Windows.Forms.TextBox();
-            this.textBox1 = new System.Windows.Forms.TextBox();
-            this.textBox2 = new System.Windows.Forms.TextBox();
-            this.textBox3 = new System.Windows.Forms.TextBox();
-            this.textBox4 = new System.Windows.Forms.TextBox();
+            this.streetAddressTextBox = new System.Windows.Forms.TextBox();
+            this.suburbTextBox = new System.Windows.Forms.TextBox();
+            this.cityTextBox = new System.Windows.Forms.TextBox();
+            this.provinceTextBox = new System.Windows.Forms.TextBox();
+            this.postalCodeTextBox = new System.Windows.Forms.TextBox();
             this.SavePersonalDataButton = new System.Windows.Forms.Button();
             this.addressIDLabel = new System.Windows.Forms.Label();
-            this.textBox5 = new System.Windows.Forms.TextBox();
+            this.addressIdTextBox = new System.Windows.Forms.TextBox();
             this.SuspendLayout();
             // 
             // appAddressHeadingLabel
@@ -100,40 +100,40 @@
             this.postalCodeLabel.TabIndex = 6;
             this.postalCodeLabel.Text = "Enter your Postal Code";
             // 
-            // firstNameTextBox
+            // streetAddressTextBox
             // 
-            this.firstNameTextBox.Location = new System.Drawing.Point(460, 129);
-            this.firstNameTextBox.Name = "firstNameTextBox";
-            this.firstNameTextBox.Size = new System.Drawing.Size(266, 38);
-            this.firstNameTextBox.TabIndex = 7;
+            this.streetAddressTextBox.Location = new System.Drawing.Point(460, 129);
+            this.streetAddressTextBox.Name = "streetAddressTextBox";
+            this.streetAddressTextBox.Size = new System.Drawing.Size(266, 38);
+            this.streetAddressTextBox.TabIndex = 7;
             // 
-            // textBox1
+            // suburbTextBox
             // 
-            this.textBox1.Location = new System.Drawing.Point(460, 182);
-            this.textBox1.Name = "textBox1";
-            this.textBox1.Size = new System.Drawing.Size(266, 38);
-            this.textBox1.TabIndex = 8;
+            this.suburbTextBox.Location = new System.Drawing.Point(460, 182);
+            this.suburbTextBox.Name = "suburbTextBox";
+            this.suburbTextBox.Size = new System.Drawing.Size(266, 38);
+            this.suburbTextBox.TabIndex = 8;
             // 
-            // textBox2
+            // cityTextBox
             // 
-            this.textBox2.Location = new System.Drawing.Point(460, 233);
-            this.textBox2.Name = "textBox2";
-            this.textBox2.Size = new System.Drawing.Size(266, 38);
-            this.textBox2.TabIndex = 9;
+            this.cityTextBox.Location = new System.Drawing.Point(460, 233);
+            this.cityTextBox.Name = "cityTextBox";
+            this.cityTextBox.Size = new System.Drawing.Size(266, 38);
+            this.cityTextBox.TabIndex = 9;
             // 
-            // textBox3
+            // provinceTextBox
             // 
-            this.textBox3.Location = new System.Drawing.Point(460, 282);
-            this.textBox3.Name = "textBox3";
-            this.textBox3.Size = new System.Drawing.Size(266, 38);
-            this.textBox3.TabIndex = 10;
+            this.provinceTextBox.Location = new System.Drawing.Point(460, 282);
+            this.provinceTextBox.Name = "provinceTextBox";
+            this.provinceTextBox.Size = new System.Drawing.Size(266, 38);
+            this.provinceTextBox.TabIndex = 10;
             // 
-            // textBox4
+            // postalCodeTextBox
             // 
-            this.textBox4.Location = new System.Drawing.Point(460, 337);
-            this.textBox4.Name = "textBox4";
-            this.textBox4.Size = new System.Drawing.Size(266, 38);
-            this.textBox4.TabIndex = 11;
+            this.postalCodeTextBox.Location = new System.Drawing.Point(460, 337);
+            this.postalCodeTextBox.Name = "postalCodeTextBox";
+            this.postalCodeTextBox.Size = new System.Drawing.Size(266, 38);
+            this.postalCodeTextBox.TabIndex = 11;
             // 
             // SavePersonalDataButton
             // 
@@ -143,6 +143,7 @@
             this.SavePersonalDataButton.TabIndex = 12;
             this.SavePersonalDataButton.Text = "Save Data";
             this.SavePersonalDataButton.UseVisualStyleBackColor = true;
+            this.SavePersonalDataButton.Click += new System.EventHandler(this.SavePersonalDataButton_Click);
             // 
             // addressIDLabel
             // 
@@ -153,26 +154,26 @@
             this.addressIDLabel.TabIndex = 13;
             this.addressIDLabel.Text = "Address ID";
             // 
-            // textBox5
+            // addressIdTextBox
             // 
-            this.textBox5.Location = new System.Drawing.Point(460, 74);
-            this.textBox5.Name = "textBox5";
-            this.textBox5.Size = new System.Drawing.Size(266, 38);
-            this.textBox5.TabIndex = 14;
+            this.addressIdTextBox.Location = new System.Drawing.Point(460, 74);
+            this.addressIdTextBox.Name = "addressIdTextBox";
+            this.addressIdTextBox.Size = new System.Drawing.Size(266, 38);
+            this.addressIdTextBox.TabIndex = 14;
             // 
             // AddressForm
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(16F, 31F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(925, 467);
-            this.Controls.Add(this.textBox5);
+            this.Controls.Add(this.addressIdTextBox);
             this.Controls.Add(this.addressIDLabel);
             this.Controls.Add(this.SavePersonalDataButton);
-            this.Controls.Add(this.textBox4);
-            this.Controls.Add(this.textBox3);
-            this.Controls.Add(this.textBox2);
-            this.Controls.Add(this.textBox1);
-            this.Controls.Add(this.firstNameTextBox);
+            this.Controls.Add(this.postalCodeTextBox);
+            this.Controls.Add(this.provinceTextBox);
+            this.Controls.Add(this.cityTextBox);
+            this.Controls.Add(this.suburbTextBox);
+            this.Controls.Add(this.streetAddressTextBox);
             this.Controls.Add(this.postalCodeLabel);
             this.Controls.Add(this.provinceLabel);
             this.Controls.Add(this.cityLabel);
@@ -196,13 +197,13 @@
         private System.Windows.Forms.Label cityLabel;
         private System.Windows.Forms.Label provinceLabel;
         private System.Windows.Forms.Label postalCodeLabel;
-        private System.Windows.Forms.TextBox firstNameTextBox;
-        private System.Windows.Forms.TextBox textBox1;
-        private System.Windows.Forms.TextBox textBox2;
-        private System.Windows.Forms.TextBox textBox3;
-        private System.Windows.Forms.TextBox textBox4;
+        private System.Windows.Forms.TextBox streetAddressTextBox;
+        private System.Windows.Forms.TextBox suburbTextBox;
+        private System.Windows.Forms.TextBox cityTextBox;
+        private System.Windows.Forms.TextBox provinceTextBox;
+        private System.Windows.Forms.TextBox postalCodeTextBox;
         private System.Windows.Forms.Button SavePersonalDataButton;
         private System.Windows.Forms.Label addressIDLabel;
-        private System.Windows.Forms.TextBox textBox5;
+        private System.Windows.Forms.TextBox addressIdTextBox;
     }
 }
