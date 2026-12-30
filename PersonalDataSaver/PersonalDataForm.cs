@@ -7,11 +7,12 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using UserLibrary.Interfaces;
 using UserLibrary.Models;
 
 namespace PersonalDataSaver
 {
-    public partial class PersonalDataForm : Form
+    public partial class PersonalDataForm : Form, ISaveAddress
     {
         List<PersonModel> people = new List<PersonModel>();
 
@@ -47,14 +48,14 @@ namespace PersonalDataSaver
 
         private void AddAddress_Click(object sender, EventArgs e)
         {
-            AddressForm addressForm = new AddressForm();
+            AddressForm addressForm = new AddressForm(this);
 
-            addressForm.OnAddressSaved += AddressForm_OnAddressSaved;
+            //addressForm.OnAddressSaved += AddressForm_OnAddressSaved;
 
             addressForm.Show();
         }
 
-        private void AddressForm_OnAddressSaved(object sender, AddressModel e)
+        /*private void AddressForm_OnAddressSaved(object sender, AddressModel e)
         {
             int person;
 
@@ -75,7 +76,7 @@ namespace PersonalDataSaver
             {
                 MessageBox.Show("No user has been added to system as yet.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-        }
+        }*/
 
         private void usersSavedListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
@@ -95,13 +96,44 @@ namespace PersonalDataSaver
             addressDetailsListBox.Items.Clear();
 
             int personIndex = usersSavedListBox.SelectedIndex;
-            int addressIndex = addressTitleListBox.SelectedIndex;
 
-            addressDetailsListBox.Items.Add($"Street: {people[personIndex].Addresses[addressIndex].StreetAddress}");
-            addressDetailsListBox.Items.Add($"Suburb: {people[personIndex].Addresses[addressIndex].Suburb}");
-            addressDetailsListBox.Items.Add($"City: {people[personIndex].Addresses[addressIndex].City}");
-            addressDetailsListBox.Items.Add($"Province: {people[personIndex].Addresses[addressIndex].Province}");
-            addressDetailsListBox.Items.Add($"Postal Code: {people[personIndex].Addresses[addressIndex].PostalCode}");
+            if (personIndex == -1)
+            {
+                MessageBox.Show("Please select user", "User not selected", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            else
+            {
+                int addressIndex = addressTitleListBox.SelectedIndex;
+
+                addressDetailsListBox.Items.Add($"Street: {people[personIndex].Addresses[addressIndex].StreetAddress}");
+                addressDetailsListBox.Items.Add($"Suburb: {people[personIndex].Addresses[addressIndex].Suburb}");
+                addressDetailsListBox.Items.Add($"City: {people[personIndex].Addresses[addressIndex].City}");
+                addressDetailsListBox.Items.Add($"Province: {people[personIndex].Addresses[addressIndex].Province}");
+                addressDetailsListBox.Items.Add($"Postal Code: {people[personIndex].Addresses[addressIndex].PostalCode}");
+            }
+        }
+
+        public void SaveAddress(AddressModel address)
+        {
+            int person;
+
+            for (person = 0; person < people.Count; person++)
+            {
+                if (people[person].FirstName.Equals(firstNameTextBox.Text))
+                {
+                    break;
+                }
+            }
+
+            if (person < people.Count)
+            {
+                people[person].Addresses.Add(address);
+                addressTitleListBox.Items.Add(address.AddressID);
+            }
+            else
+            {
+                MessageBox.Show("No user has been added to system as yet.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

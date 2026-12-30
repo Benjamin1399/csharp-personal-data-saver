@@ -7,17 +7,21 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using UserLibrary.Interfaces;
 using UserLibrary.Models;
 
 namespace PersonalDataSaver
 {
     public partial class AddressForm : Form
     {
-        public event EventHandler<AddressModel> OnAddressSaved;
+        //public event EventHandler<AddressModel> OnAddressSaved;
+        ISaveAddress _parent;
 
-        public AddressForm()
+        public AddressForm(ISaveAddress parent)
         {
             InitializeComponent();
+
+            _parent = parent;
         }
 
         private void SavePersonalDataButton_Click(object sender, EventArgs e)
@@ -46,7 +50,9 @@ namespace PersonalDataSaver
 
             MessageBox.Show($"Address {addressId} Saved", "Saved Address Information", MessageBoxButtons.OK);
 
-            OnAddressSaved?.Invoke(this, address);
+            //OnAddressSaved?.Invoke(this, address);
+
+            _parent.SaveAddress(address);
 
             this.Close();
         }
