@@ -11,5 +11,6 @@ namespace UserLibrary.Models
         public string FirstName { get; set; }
         public string LastName { get; set; }
         public DateTime DateOfBirth { get; set; }
+        public List<AddressModel> Addresses { get; set; } = new List<AddressModel>();
     }
 }

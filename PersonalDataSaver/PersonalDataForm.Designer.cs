@@ -182,6 +182,7 @@
             this.usersSavedListBox.Name = "usersSavedListBox";
             this.usersSavedListBox.Size = new System.Drawing.Size(195, 345);
             this.usersSavedListBox.TabIndex = 10;
+            this.usersSavedListBox.SelectedIndexChanged += new System.EventHandler(this.usersSavedListBox_SelectedIndexChanged);
             // 
             // PersonalDataForm
             // 

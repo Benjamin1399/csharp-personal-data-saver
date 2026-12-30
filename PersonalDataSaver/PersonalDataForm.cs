@@ -13,7 +13,8 @@ namespace PersonalDataSaver
 {
     public partial class PersonalDataForm : Form
     {
-        public List<AddressModel> locallySavedAddresses = new List<AddressModel>();
+        List<PersonModel> people = new List<PersonModel>();
+
         public PersonalDataForm()
         {
             InitializeComponent();
@@ -30,13 +31,16 @@ namespace PersonalDataSaver
             firstName = firstNameTextBox.Text;
             lastName = lastNameTextBox.Text;
             dob = dobCalender.SelectionStart.Date;
-    
+
             PersonModel person = new PersonModel()
             {
                 FirstName = firstName,
                 LastName = lastName,
                 DateOfBirth = dob
             };
+
+            people.Add(person);
+            usersSavedListBox.Items.Add(person.FirstName);
 
             MessageBox.Show($"Personal Data Saved {firstName}!", "Data Saved", MessageBoxButtons.OK);
         }
@@ -52,21 +56,52 @@ namespace PersonalDataSaver
 
         private void AddressForm_OnAddressSaved(object sender, AddressModel e)
         {
-            locallySavedAddresses.Add(e);
-            addressTitleListBox.Items.Add(e.AddressID);
+            int person;
+
+            for (person = 0; person < people.Count; person++)
+            {
+                if (people[person].FirstName.Equals(firstNameTextBox.Text))
+                {
+                    break;
+                }
+            }
+
+            if (person < people.Count)
+            {
+                people[person].Addresses.Add(e);
+                addressTitleListBox.Items.Add(e.AddressID);
+            }
+            else
+            {
+                MessageBox.Show("No user has been added to system as yet.", "ERROR", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void usersSavedListBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            addressTitleListBox.Items.Clear();
+            addressDetailsListBox.Items.Clear();
+
+            int personIndex = usersSavedListBox.SelectedIndex;
+
+            foreach (AddressModel address in people[personIndex].Addresses)
+            {
+                addressTitleListBox.Items.Add(address.AddressID);
+            }
         }
 
         private void addressTitleListBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             addressDetailsListBox.Items.Clear();
 
+            int personIndex = usersSavedListBox.SelectedIndex;
             int addressIndex = addressTitleListBox.SelectedIndex;
 
-            addressDetailsListBox.Items.Add($"Street: {locallySavedAddresses[addressIndex].StreetAddress}");
-            addressDetailsListBox.Items.Add($"Suburb: {locallySavedAddresses[addressIndex].Suburb}");
-            addressDetailsListBox.Items.Add($"City: {locallySavedAddresses[addressIndex].City}");
-            addressDetailsListBox.Items.Add($"Province: {locallySavedAddresses[addressIndex].Province}");
-            addressDetailsListBox.Items.Add($"Postal Code: {locallySavedAddresses[addressIndex].PostalCode}");
+            addressDetailsListBox.Items.Add($"Street: {people[personIndex].Addresses[addressIndex].StreetAddress}");
+            addressDetailsListBox.Items.Add($"Suburb: {people[personIndex].Addresses[addressIndex].Suburb}");
+            addressDetailsListBox.Items.Add($"City: {people[personIndex].Addresses[addressIndex].City}");
+            addressDetailsListBox.Items.Add($"Province: {people[personIndex].Addresses[addressIndex].Province}");
+            addressDetailsListBox.Items.Add($"Postal Code: {people[personIndex].Addresses[addressIndex].PostalCode}");
         }
     }
 }
